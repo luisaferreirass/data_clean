@@ -1,149 +1,149 @@
-# 🧹 DataCleanCo - Projeto de Limpeza de Dados
+# 🧹 DataCleanCo - Data Cleaning Project
 
-## 📋 Sobre o Projeto
+## 📋 About the Project
 
-Projeto prático focado em **limpeza e tratamento de dados** utilizando Python e Pandas. O objetivo é aplicar técnicas fundamentais de preparação de dados para deixar um dataset de clientes pronto para análises e modelagem.
+Hands-on project focused on **data cleaning and preprocessing** using Python and Pandas. The goal is to apply fundamental data preparation techniques to get a customer dataset ready for analysis and modeling.
 
-Este é um projeto educacional que demonstra as principais etapas do pré-processamento de dados, incluindo tratamento de valores ausentes, remoção de duplicatas, normalização de formatos, tratamento de outliers, normalização de variáveis e encoding de variáveis categóricas.
+This is an educational project that demonstrates the main steps of data preprocessing, including handling missing values, removing duplicates, standardizing formats, treating outliers, scaling variables and encoding categorical variables.
 
-## 🎯 Objetivos
+## 🎯 Goals
 
-- Praticar técnicas de limpeza e tratamento de dados
-- Identificar e corrigir problemas de qualidade de dados
-- Aplicar métodos de tratamento de outliers
-- Realizar normalização e padronização de variáveis
-- Implementar encoding de variáveis categóricas
-- Preparar dados para análises futuras
+- Practice data cleaning and preprocessing techniques
+- Identify and fix data quality issues
+- Apply outlier treatment methods
+- Perform normalization and standardization of variables
+- Implement encoding of categorical variables
+- Prepare data for future analysis
 
 ## 🗂️ Dataset
 
-O dataset `dados_clientes.csv` contém informações de clientes e suas compras:
+The `dados_clientes.csv` dataset contains information about customers and their purchases:
 
-- **id_cliente**: Identificador único do cliente
-- **nome**: Nome do cliente
-- **idade**: Idade do cliente
-- **genero**: Gênero do cliente
-- **renda_anual**: Renda anual do cliente
-- **categoria_produto**: Categoria do produto comprado
-- **valor_compra**: Valor da compra realizada
-- **data_compra**: Data da transação
-- **regiao**: Região do cliente
+- **id_cliente**: Unique customer identifier
+- **nome**: Customer name
+- **idade**: Customer age
+- **genero**: Customer gender
+- **renda_anual**: Customer annual income
+- **categoria_produto**: Category of the purchased product
+- **valor_compra**: Purchase amount
+- **data_compra**: Transaction date
+- **regiao**: Customer region
 
-## 🛠️ Técnicas Aplicadas
+## 🛠️ Techniques Applied
 
-### 1. Análise Inicial
-- Verificação de estrutura do dataset (`info()`)
-- Análise estatística descritiva (`describe()`)
-- Identificação de dados ausentes
-- Detecção de duplicatas
+### 1. Initial Analysis
+- Checking the dataset structure (`info()`)
+- Descriptive statistical analysis (`describe()`)
+- Identifying missing data
+- Detecting duplicates
 
-### 2. Tratamento de Valores Ausentes
-- Identificação de missing values em todas as colunas
-- Estratégias de imputação baseadas em contexto
-- Remoção de registros quando necessário
+### 2. Handling Missing Values
+- Identifying missing values in all columns
+- Context-based imputation strategies
+- Removing records when necessary
 
-### 3. Normalização de Formatos
-- Padronização de datas para formato datetime
-- Correção de inconsistências em campos de texto
-- Uniformização de categorias
+### 3. Format Standardization
+- Converting dates to datetime format
+- Fixing inconsistencies in text fields
+- Standardizing categories
 
-### 4. Tratamento de Outliers
-**Método: Winsorização com IQR**
-- Cálculo de quartis (Q1, Q3) e IQR
-- Definição de limites: `Q1 - 1.5*IQR` e `Q3 + 1.5*IQR`
-- Substituição de outliers pelos limites (não remoção)
-- Vantagem: mantém o tamanho da amostra
+### 4. Outlier Treatment
+**Method: Winsorization with IQR**
+- Computing quartiles (Q1, Q3) and IQR
+- Defining bounds: `Q1 - 1.5*IQR` and `Q3 + 1.5*IQR`
+- Replacing outliers with the bounds (no removal)
+- Advantage: keeps the sample size
 
-**Justificativa**: Os outliers identificados (10% da base) aparentavam ser dados reais que, apesar de extremos, não deveriam ser removidos. A winsorização reduz o impacto sem perder informação.
+**Rationale**: The identified outliers (10% of the data) appeared to be real data that, although extreme, should not be removed. Winsorization reduces their impact without losing information.
 
-### 5. Normalização de Variáveis
+### 5. Variable Scaling
 **Min-Max Normalization**
-- Aplicada em: `idade`, `renda_anual`, `valor_compra`
-- Fórmula: `(x - min) / (max - min)`
-- Resultado: valores entre 0 e 1
-- Útil para algoritmos sensíveis à escala
+- Applied to: `idade`, `renda_anual`, `valor_compra`
+- Formula: `(x - min) / (max - min)`
+- Result: values between 0 and 1
+- Useful for scale-sensitive algorithms
 
-### 6. Encoding de Variáveis Categóricas
+### 6. Categorical Variable Encoding
 **One-Hot Encoding**
-- Aplicado em: `genero` e `categoria_produto`
-- Criação de variáveis dummy
-- Prepara dados para modelos de machine learning
+- Applied to: `genero` and `categoria_produto`
+- Creation of dummy variables
+- Prepares data for machine learning models
 
-## 📊 Visualizações
+## 📊 Visualizations
 
-O projeto inclui visualizações para:
-- Histogramas de distribuição de variáveis numéricas
-- Boxplots para identificação de outliers
-- Análise visual antes e depois do tratamento
+The project includes visualizations for:
+- Distribution histograms of numerical variables
+- Boxplots to identify outliers
+- Visual analysis before and after treatment
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Technologies Used
 
 - **Python 3.12**
-- **Pandas**: Manipulação de dados
-- **Matplotlib**: Visualização de dados
-- **Seaborn**: Gráficos estatísticos
-- **Google Colab**: Ambiente de desenvolvimento
+- **Pandas**: Data manipulation
+- **Matplotlib**: Data visualization
+- **Seaborn**: Statistical charts
+- **Google Colab**: Development environment
 
-## 🚀 Como Executar
+## 🚀 How to Run
 
-1. **Clone o repositório**
+1. **Clone the repository**
 ```bash
 git clone https://github.com/seu-usuario/dataclean-co.git
 cd dataclean-co
 ```
 
-2. **Instale as dependências**
+2. **Install the dependencies**
 ```bash
 pip install pandas matplotlib seaborn
 ```
 
-3. **Execute no Google Colab** (recomendado)
-   - Faça upload do notebook para o Colab
-   - Monte seu Google Drive
-   - Ajuste o caminho: `/content/drive/MyDrive/datasets/dados_clientes.csv`
-   - Execute as células sequencialmente
+3. **Run on Google Colab** (recommended)
+   - Upload the notebook to Colab
+   - Mount your Google Drive
+   - Adjust the path: `/content/drive/MyDrive/datasets/dados_clientes.csv`
+   - Run the cells in order
 
-4. **Ou execute localmente**
+4. **Or run locally**
 ```python
-# Ajuste o caminho do dataset
-df = pd.read_csv('caminho/para/dados_clientes.csv')
+# Adjust the dataset path
+df = pd.read_csv('path/to/dados_clientes.csv')
 ```
 
-## 📈 Pipeline de Limpeza
+## 📈 Cleaning Pipeline
 
 ```
-1. Coleta de Dados
+1. Data Collection
    ↓
-2. Análise Inicial (info, describe, missing values)
+2. Initial Analysis (info, describe, missing values)
    ↓
-3. Tratamento de Valores Ausentes
+3. Handling Missing Values
    ↓
-4. Normalização de Formatos (datas, textos)
+4. Format Standardization (dates, text)
    ↓
-5. Tratamento de Outliers (Winsorização)
+5. Outlier Treatment (Winsorization)
    ↓
-6. Normalização de Variáveis (Min-Max)
+6. Variable Scaling (Min-Max)
    ↓
-7. Encoding de Categóricas (One-Hot)
+7. Categorical Encoding (One-Hot)
    ↓
-8. Dataset Limpo e Pronto para Análise
+8. Clean Dataset Ready for Analysis
 ```
 
-## 💡 Principais Aprendizados
+## 💡 Key Takeaways
 
-### O que funcionou bem:
-✅ Winsorização para outliers (mantém tamanho da amostra)
-✅ One-Hot Encoding para variáveis categóricas
-✅ Normalização Min-Max para padronizar escalas
-✅ Análise visual para validar tratamentos
+### What worked well:
+✅ Winsorization for outliers (keeps the sample size)
+✅ One-Hot Encoding for categorical variables
+✅ Min-Max normalization to standardize scales
+✅ Visual analysis to validate each treatment
 
-### Decisões importantes:
-🎯 Não remover outliers que parecem dados reais
-🎯 Normalizar apenas variáveis numéricas contínuas
-🎯 Usar encoding apropriado para cada tipo de variável
-🎯 Validar cada etapa antes de prosseguir
+### Important decisions:
+🎯 Do not remove outliers that look like real data
+🎯 Normalize only continuous numerical variables
+🎯 Use the appropriate encoding for each type of variable
+🎯 Validate each step before moving on
 
-### Conceitos praticados:
+### Concepts practiced:
 📚 Data Quality Assessment
 📚 Missing Data Handling
 📚 Outlier Detection & Treatment
@@ -151,10 +151,10 @@ df = pd.read_csv('caminho/para/dados_clientes.csv')
 📚 Categorical Encoding
 📚 Data Preprocessing Pipeline
 
-## 📄 Licença
+## 📄 License
 
-Este projeto está sob a licença MIT.
+This project is licensed under the MIT License.
 
 ---
 
-⭐ Projeto desenvolvido para prática de técnicas de limpeza e tratamento de dados
+⭐ Project developed to practice data cleaning and preprocessing techniques
